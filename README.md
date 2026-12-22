@@ -1,56 +1,58 @@
 # pciebench
 
-PCIe-Bandbreitentests für Linux, bestehend aus zwei Teilen:
+**English** · [Deutsch](README.de.md)
 
-1. **`pciebench`**: ein Vulkan-Kommandozeilentool in C. Es misst die maximale PCIe-Bandbreite zwischen System-RAM und VRAM, ähnlich dem *PCI Express Feature Test* von 3DMark.
-2. **`godot/`**: ein Benchmark in Godot 4. Er misst praxisnah, wie viel dieser Bandbreite in einer echten Spiele-Engine ankommt. Dafür lädt jedes Frame Daten hoch, die die Szene tatsächlich rendert.
+PCIe bandwidth tests for Linux, in two parts:
 
-Zusammen beantworten beide die Frage: **Spürt ein Spiel die PCIe-Generation (Gen3/Gen4/Gen5), und ab wann?**
+1. **`pciebench`**: a Vulkan command-line tool written in C. It measures the maximum PCIe bandwidth between system RAM and VRAM, similar to the *PCI Express feature test* in 3DMark.
+2. **`godot/`**: a Godot 4 benchmark that measures how much of that bandwidth actually reaches a real game engine. Every frame uploads data that the scene really renders.
 
-> Version 0.1.0 · Status: experimentell. Gemessen und entwickelt auf einem einzigen System (siehe [Testsystem](#testsystem)). Messungen auf anderer Hardware sind ausdrücklich willkommen.
+Together they answer one question: **Does a game notice the PCIe generation (Gen3/Gen4/Gen5), and at what point?**
+
+> Version 0.1.0 · Status: experimental. Developed and measured on a single system (see [Test system](#test-system)). Results from other hardware are very welcome.
 
 ## Motivation
 
-Ausgangspunkt war eine einfache Frage: **Läuft meine Grafikkarte tatsächlich mit PCIe Gen5 oder nur mit Gen4?** Board, CPU und GPU unterstützen Gen5, die Karte hängt aber an einem Riser-Kabel, und kurz zuvor gab es ein BIOS-Update. Gesucht war ein Werkzeug, mit dem sich unter Linux eindeutig feststellen lässt, welche Link-Rate wirklich anliegt, auch unter Last. Damit lassen sich Fehler im BIOS oder am Riser-Kabel eingrenzen oder ausschließen.
+It started with a simple question: **Is my graphics card really running at PCIe Gen5, or only at Gen4?** Board, CPU and GPU all support Gen5, but the card sits on a riser cable, and there had just been a BIOS update. I needed a tool that shows on Linux, without ambiguity, which link rate is actually in use, including under load. That makes it possible to narrow down or rule out a BIOS or riser cable problem.
 
-Unter Linux gab es dafür kein Gegenstück zum PCIe-Test von 3DMark. Daraus entstand `pciebench`. Es zeigte prompt: Der Slot läuft nur mit **Gen4 statt Gen5** („downgraded"), auch unter Windows. Die Ursache (Riser-Kabel oder BIOS) wird noch eingegrenzt.
+Linux had no counterpart to the 3DMark PCIe test, so `pciebench` was born. It showed right away that the slot runs at **Gen4 instead of Gen5** ("downgraded"), under Windows as well. The cause (riser cable or BIOS) is still being narrowed down.
 
-Danach stellte sich die zweite Frage: **Spielt das in der Praxis überhaupt eine Rolle?** Dafür entstand der Godot-Benchmark.
+That raised a second question: **Does it matter in practice at all?** The Godot benchmark was built to answer it.
 
 ---
 
-## Inhalt
+## Contents
 
 - [Motivation](#motivation)
 - [pciebench (CLI)](#pciebench-cli)
-- [Godot-Benchmark](#godot-benchmark)
-- [Ergebnisse](#ergebnisse)
-- [Link-Rate für Tests absenken](#link-rate-für-tests-absenken)
-- [Kompatibilität](#kompatibilität)
-- [Grenzen](#grenzen)
-- [Lizenz](#lizenz)
+- [Godot benchmark](#godot-benchmark)
+- [Results](#results)
+- [Lowering the link rate for tests](#lowering-the-link-rate-for-tests)
+- [Compatibility](#compatibility)
+- [Limitations](#limitations)
+- [License](#license)
 
 ---
 
 ## pciebench (CLI)
 
-### Was gemessen wird
+### What it measures
 
-| Test | Beschreibung |
+| Test | Description |
 |---|---|
-| `h2d` | Host → GPU (Upload) per DMA (`vkCmdCopyBuffer`). Entspricht dem 3DMark-Wert. |
-| `d2h` | GPU → Host (Readback) |
-| `bidir` | Beide Richtungen gleichzeitig auf zwei Queues |
-| `rebar` | CPU schreibt und liest direkt über die BAR ins VRAM (Resizable BAR / SAM) |
+| `h2d` | Host → GPU (upload) via DMA (`vkCmdCopyBuffer`). Comparable to the 3DMark result. |
+| `d2h` | GPU → host (readback) |
+| `bidir` | Both directions at the same time on two queues |
+| `rebar` | CPU writes to and reads from VRAM directly through the BAR (Resizable BAR / SAM) |
 
-Zusätzlich:
-- **Datenintegrität:** Vor der Messung wird ein Muster Host → VRAM → Host kopiert und verglichen.
-- **PCIe-Pfad** vom Root Port bis zur GPU aus sysfs, einmal im Leerlauf und einmal unter Last. Die Link-Rate ist dynamisch, aussagekräftig ist nur der Wert unter Last.
-- **Theoretische Link-Bandbreite** und Effizienz in %.
-- **Zeitbasis:** GPU-Timestamps, falls verfügbar, sonst Wanduhr.
-- **Ausgabe:** Text oder JSON (`-j`).
+In addition:
+- **Data integrity:** before measuring, a pattern is copied host → VRAM → host and compared.
+- **PCIe path** from the root port to the GPU, read from sysfs once at idle and once under load. The link rate is dynamic, so only the value under load is meaningful.
+- **Theoretical link bandwidth** and efficiency in %.
+- **Timing:** GPU timestamps when available, wall clock otherwise.
+- **Output:** text or JSON (`-j`).
 
-Einheit: GB/s = 10⁹ Byte/s, wie bei 3DMark.
+Unit: GB/s = 10⁹ bytes/s, as in 3DMark.
 
 ### Build
 
@@ -59,182 +61,182 @@ sudo pacman -S --needed vulkan-headers vulkan-icd-loader base-devel
 make
 ```
 
-### Benutzung
+### Usage
 
 ```fish
-./pciebench                    # alle Tests
-./pciebench -t h2d             # nur Upload (3DMark-vergleichbar)
-./pciebench -t h2d -d 15       # längere Messung
-./pciebench -q compute         # Queue-Art erzwingen (auto|transfer|compute|graphics)
-./pciebench -j                 # JSON-Ausgabe
-./pciebench --list             # Vulkan-Geräte auflisten
-./pciebench -h                 # alle Optionen
+./pciebench                    # all tests
+./pciebench -t h2d             # upload only (comparable to 3DMark)
+./pciebench -t h2d -d 15       # longer measurement
+./pciebench -q compute         # force queue type (auto|transfer|compute|graphics)
+./pciebench -j                 # JSON output
+./pciebench --list             # list Vulkan devices
+./pciebench -h                 # all options
 ```
 
-### Den PCIe-Pfad richtig lesen
+### Reading the PCIe path
 
-Maßgeblich ist die **Root-Port-Zeile** (erster Eintrag im Pfad). AMD- und Intel-Arc-Karten haben einen internen PCIe-Switch. Die Link-Werte hinter diesem Switch sind virtuell und sagen über den Slot nichts aus. Steht unter Last `downgraded` bzw. eine niedrigere Rate als das Maximum, kommen typischerweise diese Ursachen in Frage:
-- Riser-Kabel
-- BIOS-Einstellung
-- Sitz der Karte
-- Signalqualität
+The line that counts is the **root port** (first entry in the path). AMD and Intel Arc cards have an internal PCIe switch. The link values behind that switch are virtual and say nothing about the slot. If the link shows `downgraded` under load, or a lower rate than its maximum, the usual suspects are:
+- riser cable
+- BIOS setting
+- card seating
+- signal integrity
 
 ---
 
-## Godot-Benchmark
+## Godot benchmark
 
-Der Benchmark rendert eine prozedurale Wiese mit bis zu ~6,7 Mio. Grashalmen. Deren Instanzdaten werden **in jedem Frame neu hochgeladen** (`MultiMesh.buffer`), so wie ein Spiel dynamische Daten streamt.
+The benchmark renders a procedural meadow with up to ~6.7 million grass blades. Their instance data is **uploaded again every frame** (`MultiMesh.buffer`), the way a game streams dynamic data.
 
-### Gemessen wird
+### What it measures
 
-- **`wall`:** hochgeladene Datenmenge × FPS. Das ist der entscheidende Wert.
-- **Aufschlüsselung pro Frame:** CPU-Zeit für das Setzen des Puffers, GPU-Renderzeit, erwartete DMA-Zeit.
-- **Upload-Stufen:** 64 / 128 / 256 / 512 MiB pro Frame.
-- **Zwei Upload-Varianten:**
-  - **A-naiv:** `MultiMesh.buffer` ohne feste Begrenzungsbox
-  - **A-optimiert:** zusätzlich mit `MultiMesh.custom_aabb`
-- **Mitprotokolliert:** PCIe-Link-Status (Root Port, bei AMD zusätzlich `pp_dpm_pcie`). Downgrades werden mit Zeit und Phase erfasst.
-- **Referenz:** `pciebench` wird als Vergleichswert im selben Link-Zustand ausgeführt.
-- **Verdikt pro Stufe:** PCIe-, CPU-Kopie-, Staging- oder Render-begrenzt.
+- **`wall`:** uploaded data × FPS. This is the number that matters.
+- **Per-frame breakdown:** CPU time to set the buffer, GPU render time, expected DMA time.
+- **Upload sizes:** 64 / 128 / 256 / 512 MiB per frame.
+- **Two upload variants:**
+  - **A-naive:** `MultiMesh.buffer` without a fixed bounding box
+  - **A-optimized:** additionally with `MultiMesh.custom_aabb`
+- **Logged alongside:** PCIe link state (root port, plus `pp_dpm_pcie` on AMD). Downgrades are recorded with time and phase.
+- **Reference:** `pciebench` is run in the same link state for comparison.
+- **Verdict per size:** limited by PCIe, by the CPU copy, by staging, or by rendering.
 
-### Voraussetzungen
+### Requirements
 
-- Godot 4.8 mit Renderer Forward+ (Vulkan)
-- gebautes `pciebench` im Projektverzeichnis
+- Godot 4.8 with the Forward+ renderer (Vulkan)
+- `pciebench` built in the project directory
 
-### Benutzung
+### Usage
 
 ```fish
-# Messpunkt bei aktueller Link-Rate aufnehmen (neue Vergleichstabelle)
+# record a measurement point at the current link rate (new comparison table)
 godot --path godot -- --link-test --lt-reset --label=gen4
 
-# weiteren Messpunkt anhängen, z. B. nach Änderung der Link-Rate
+# append another point, e.g. after changing the link rate
 godot --path godot -- --link-test --label=gen3
 
-# nur den Report neu erzeugen, ohne zu messen
+# regenerate the report only, without measuring
 godot --path godot -- --link-test --lt-show
 ```
 
-Ergebnisse:
-- `godot/results/linktest_points.json`: alle Messpunkte
-- `godot/results/linktest_report.html`: Vergleichsbericht mit Verdikten, Schwelle und Prognosen
+Output:
+- `godot/results/linktest_points.json`: all measurement points
+- `godot/results/linktest_report.html`: comparison report with verdicts, threshold and projections
 
-Details zum Aufbau, zu den Optionen und zum Messprinzip: [`godot/README.md`](godot/README.md).
+Details on structure, options and methodology: [`godot/README.md`](godot/README.md).
 
 ---
 
-## Ergebnisse
+## Results
 
-Gemessen auf dem [Testsystem](#testsystem), Upload-Variante **A-optimiert**. Alle Werte in GB/s.
+Measured on the [test system](#test-system), upload variant **A-optimized**. All values in GB/s.
 
-### Referenz: pciebench (DMA)
+### Reference: pciebench (DMA)
 
 | Link | h2d | CPU → VRAM (BAR) |
 |---|---|---|
-| Gen3 x16 | 14,39 | 11,34 |
-| Gen4 x16 | 28,74 | 22,38 |
+| Gen3 x16 | 14.39 | 11.34 |
+| Gen4 x16 | 28.74 | 22.38 |
 
-### Godot: Link-Rate × Zwischenpuffer (Staging)
+### Godot: link rate × staging buffer
 
 | Link | Staging | 64 MiB | 128 MiB | 256 MiB | 512 MiB |
 |---|---|---|---|---|---|
-| Gen3 x16 | 640 MiB | 12,87 (PCIe) | – | – | – |
-| Gen4 x16 | 640 MiB | 16,43 | 17,08 | 17,92 | 12,92 (Staging) |
-| Gen4 x16 | 1536 MiB | – | – | 17,93 | 18,54 |
-| Gen4 x16 | **128 MiB (Godot-Standard)** | 16,48 | 12,06 | 12,50 | 12,81 |
+| Gen3 x16 | 640 MiB | 12.87 (PCIe) | – | – | – |
+| Gen4 x16 | 640 MiB | 16.43 | 17.08 | 17.92 | 12.92 (staging) |
+| Gen4 x16 | 1536 MiB | – | – | 17.93 | 18.54 |
+| Gen4 x16 | **128 MiB (Godot default)** | 16.48 | 12.06 | 12.50 | 12.81 |
 
-Ohne Vermerk ist die Stufe durch die CPU-Kopie begrenzt.
+Unless noted, the size is limited by the CPU copy.
 
-### Erkenntnisse
+### Findings
 
-1. **`MultiMesh.custom_aabb` am Ressourcenobjekt setzen.** Ohne feste Begrenzungsbox berechnet Godot bei jedem `set_buffer` die AABB über alle Instanzen neu, auf einem Kern. Das bremst den Upload auf ~3 GB/s, mit `custom_aabb` sind es ~18 GB/s (**Faktor 6,5**). Wichtig: Die gleichnamige Eigenschaft an `MultiMeshInstance3D` reicht dafür nicht.
+1. **Set `custom_aabb` on the `MultiMesh` resource.** Without a fixed bounding box, Godot recomputes the AABB over all instances on every `set_buffer`, on a single core. That caps uploads at ~3 GB/s. With `custom_aabb` it reaches ~18 GB/s (**6.5×**). Note: the property of the same name on `MultiMeshInstance3D` does not prevent this.
 
-2. **Mit ausreichend großem Zwischenpuffer begrenzt die CPU-Kopie, nicht PCIe.** Godot kopiert Upload-Daten per `memcpy` auf einem Thread in einen Zwischenpuffer im Host-Speicher (~19 GB/s), danach überträgt die GPU sie per DMA. Bei Gen4 x16 hat die DMA-Übertragung (28,7 GB/s) Reserve. Gen5 würde in diesem Fall nichts bringen.
+2. **With a large enough staging buffer, the CPU copy is the limit, not PCIe.** Godot copies upload data with `memcpy` on one thread into a host-memory staging buffer (~19 GB/s), then the GPU transfers it via DMA. At Gen4 x16 the DMA transfer (28.7 GB/s) has headroom, so Gen5 would not help here.
 
-3. **Mit Godots Standard-Zwischenpuffer (128 MiB) hängt der Upload an der Link-Rate.** Bei Uploads über ~64 MiB pro Frame laufen Kopie und Übertragung nacheinander statt überlappend. Der Durchsatz folgt dann dem Modell `1 / (1/CPU-Kopie + 1/DMA)`: gerechnet 11,8 GB/s, gemessen 12,1–12,8 GB/s.
-   **Abhilfe:** `rendering/rendering_device/staging_buffer/max_size_mb` auf mindestens das Doppelte des Uploads pro Frame setzen (bei 512 MiB: +43 %).
+3. **With Godot's default staging buffer (128 MiB), uploads depend on the link rate.** Above ~64 MiB per frame, copy and transfer run one after the other instead of overlapping. Throughput then follows `1 / (1/CPU copy + 1/DMA)`: 11.8 GB/s predicted, 12.1–12.8 GB/s measured.
+   **Fix:** set `rendering/rendering_device/staging_buffer/max_size_mb` to at least twice the per-frame upload (+43 % at 512 MiB).
 
-4. **Schwelle:** Zwischen Gen3 x16 und Gen4 x16 wechselt der Engpass vom PCIe-Link zur CPU-Kopie. Das gilt bei ausreichendem Zwischenpuffer.
+4. **Threshold:** between Gen3 x16 and Gen4 x16, the bottleneck moves from the PCIe link to the CPU copy, given a large enough staging buffer.
 
-### Prognose für Gen5 (nicht gemessen)
+### Gen5 projection (not measured)
 
-| Szenario | Gen4 gemessen | Gen5 erwartet |
+| Scenario | Gen4 measured | Gen5 expected |
 |---|---|---|
-| Optimiertes Projekt (Staging ≥ 2× Upload) | 17,9–18,5 | unverändert (CPU-Kopie bleibt das Limit) |
-| Godot-Standard, Uploads > 64 MiB/Frame | 12,1–12,8 | ≈ 14,5 (+13 bis +20 %) |
+| Optimized project (staging ≥ 2× upload) | 17.9–18.5 | unchanged (CPU copy stays the limit) |
+| Godot default, uploads > 64 MiB/frame | 12.1–12.8 | ≈ 14.5 (+13 to +20 %) |
 
-Eine Gen5-Messung zur Überprüfung steht noch aus.
+A Gen5 measurement to verify this is still pending.
 
-### Einordnung für Spiele
+### What this means for games
 
-Pro Frame laden Spiele typischerweise deutlich weniger hoch, als hier getestet wird. Bei 60 FPS entsprechen 16 GB/s rund 280 MB pro Frame. Für eine Karte mit x16-Anbindung und ausreichend VRAM ist Gen4 in der Praxis also nicht der Engpass. Spürbar wird die PCIe-Rate vor allem in diesen Fällen:
-- bei sehr großem Daten-Streaming
-- bei Karten mit nur x8-Anbindung
-- wenn das VRAM überläuft
+Games usually upload far less per frame than this test does. At 60 FPS, 16 GB/s is about 280 MB per frame. For a card with an x16 link and enough VRAM, Gen4 is not the bottleneck in practice. The PCIe rate mainly becomes noticeable in these cases:
+- very heavy data streaming
+- cards with only an x8 link
+- when VRAM runs out
 
-### Testsystem
+### Test system
 
-| Komponente | |
+| Component | |
 |---|---|
 | Board / CPU | Minisforum BD790i, Ryzen 9 7945HX |
-| GPU | AMD Radeon RX 9070 XT (RDNA4), am Riser-Kabel |
+| GPU | AMD Radeon RX 9070 XT (RDNA4), on a riser cable |
 | RAM | 64 GB DDR5-5600 |
-| OS | CachyOS, Kernel linux-cachyos |
-| Treiber | Mesa 26.3 (RADV), Vulkan 1.4 |
+| OS | CachyOS, kernel linux-cachyos |
+| Driver | Mesa 26.3 (RADV), Vulkan 1.4 |
 | Engine | Godot 4.8 stable |
 
 ---
 
-## Link-Rate für Tests absenken
+## Lowering the link rate for tests
 
-Bei RDNA4 (SMU 14) lässt sich die PCIe-Stufe zur Laufzeit über `pp_dpm_pcie` nicht ändern. Für Vergleichsmessungen funktioniert der Kernel-Parameter `amdgpu.pcie_gen_cap`. Er wirkt nur beim Start.
+On RDNA4 (SMU 14), the PCIe level cannot be changed at runtime through `pp_dpm_pcie`. For comparison runs, the kernel parameter `amdgpu.pcie_gen_cap` works. It only takes effect at boot.
 
-| Ziel | Wert |
+| Target | Value |
 |---|---|
-| bis Gen3 | `amdgpu.pcie_gen_cap=0x00070007` |
-| nur Gen1 | `amdgpu.pcie_gen_cap=0x00010001` |
+| up to Gen3 | `amdgpu.pcie_gen_cap=0x00070007` |
+| Gen1 only | `amdgpu.pcie_gen_cap=0x00010001` |
 
-Vorgehen mit GRUB:
-1. Backup von `/etc/default/grub` anlegen.
-2. Den Wert an `GRUB_CMDLINE_LINUX_DEFAULT` anhängen.
-3. `grub-mkconfig -o /boot/grub/grub.cfg` ausführen und neu starten.
-4. Prüfen:
+With GRUB:
+1. Back up `/etc/default/grub`.
+2. Append the value to `GRUB_CMDLINE_LINUX_DEFAULT`.
+3. Run `grub-mkconfig -o /boot/grub/grub.cfg` and reboot.
+4. Check:
    ```fish
    cat /sys/module/amdgpu/parameters/pcie_gen_cap
    cat /sys/bus/pci/devices/0000:00:01.1/current_link_speed
    ```
-   Die PCI-Adresse des Root Ports gilt für das Testsystem und muss angepasst werden.
+   The root port PCI address is specific to the test system and needs to be adjusted.
 
-**Nach den Messungen zurücksetzen**, sonst bleibt die Grafikkarte auch beim Spielen gedrosselt.
+**Revert after testing**, otherwise the graphics card stays throttled in games too.
 
 ---
 
-## Kompatibilität
+## Compatibility
 
 | | Status |
 |---|---|
-| Linux, Vulkan ≥ 1.2 | erforderlich (sysfs für den PCIe-Pfad) |
-| AMD (RADV) | getestet |
-| NVIDIA (proprietär), Intel Arc (ANV) | sollte laufen, **ungetestet** |
-| Integrierte GPUs | laufen, messen aber Speicherbandbreite statt PCIe (wird ausgewiesen) |
-| Windows | nicht unterstützt |
+| Linux, Vulkan ≥ 1.2 | required (sysfs for the PCIe path) |
+| AMD (RADV) | tested |
+| NVIDIA (proprietary), Intel Arc (ANV) | should work, **untested** |
+| Integrated GPUs | run, but measure memory bandwidth instead of PCIe (flagged in the output) |
+| Windows | not supported |
 
-Bekannte Unterschiede zwischen Treibern und GPUs:
-- **Transfer-Queue:** RADV stellt standardmäßig keine reine Transfer-Queue-Familie bereit, kopiert wird dann über Compute-Queues. NVIDIA stellt eigene Kopier-Engines bereit.
-- **`pp_dpm_pcie`:** gibt es nur bei amdgpu und ist optional.
-- **ReBAR:** gilt als aktiv, wenn der CPU-sichtbare VRAM-Bereich mindestens 90 % des VRAM umfasst.
-
----
-
-## Grenzen
-
-- Ein Testsystem, eine GPU, ein Treiber.
-- Ein Upload-Muster: MultiMesh-Instanzdaten aus einem Thread. Engines mit Uploads aus mehreren Threads oder Zero-Copy-Pfaden können andere Grenzen haben. Godots `DYNAMIC_PERSISTENT`-Pfad ohne Staging-Kopie ist in 4.8 aus GDScript nicht nutzbar (Details in [`godot/README.md`](godot/README.md)).
-- Die gemessenen GPU-Renderzeiten umfassen nur die Draw-Passes, nicht die Upload-Übertragung.
-- Bei Staging-Stalls liefert Godot unplausible Renderzeiten. Sie werden im Report markiert und fließen nicht ins Verdikt ein.
+Known differences between drivers and GPUs:
+- **Transfer queue:** RADV does not expose a dedicated transfer queue family by default, so copies run on compute queues. NVIDIA exposes dedicated copy engines.
+- **`pp_dpm_pcie`:** amdgpu only, and optional.
+- **ReBAR:** considered active when the CPU-visible VRAM region covers at least 90 % of VRAM.
 
 ---
 
-## Lizenz
+## Limitations
 
-GNU General Public License v3.0, siehe [`LICENSE`](LICENSE).
+- One test system, one GPU, one driver.
+- One upload pattern: MultiMesh instance data from a single thread. Engines that upload from several threads or use zero-copy paths may hit different limits. Godot's `DYNAMIC_PERSISTENT` path, which skips the staging copy, is not usable from GDScript in 4.8 (details in [`godot/README.md`](godot/README.md)).
+- Measured GPU render times cover the draw passes only, not the upload transfer.
+- During staging stalls, Godot reports implausible render times. The report flags them and leaves them out of the verdict.
+
+---
+
+## License
+
+GNU General Public License v3.0 or later (GPL-3.0-or-later), see [`LICENSE`](LICENSE).
