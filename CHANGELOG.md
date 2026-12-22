@@ -7,6 +7,9 @@ und das Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Hinzugefügt
+- Englische README (`README.md`); deutsche Fassung jetzt in `README.de.md`.
+
 ### Geplant
 - Automatische Erkennung von GPU- und Root-Port-Adresse (z. B. aus `pciebench -j`).
 
