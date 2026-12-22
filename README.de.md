@@ -1,5 +1,7 @@
 # pciebench
 
+[English](README.md) · **Deutsch**
+
 PCIe-Bandbreitentests für Linux, bestehend aus zwei Teilen:
 
 1. **`pciebench`**: ein Vulkan-Kommandozeilentool in C. Es misst die maximale PCIe-Bandbreite zwischen System-RAM und VRAM, ähnlich dem *PCI Express Feature Test* von 3DMark.
@@ -237,4 +239,4 @@ Bekannte Unterschiede zwischen Treibern und GPUs:
 
 ## Lizenz
 
-GNU General Public License v3.0, siehe [`LICENSE`](LICENSE).
+GNU General Public License v3.0 oder später (GPL-3.0-or-later), siehe [`LICENSE`](LICENSE).
