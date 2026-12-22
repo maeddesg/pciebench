@@ -1,0 +1,27 @@
+# Build-Artefakte
+/pciebench
+*.o
+
+# Godot-Editor-/Import-Cache (wird neu erzeugt)
+godot/.godot/
+
+# Screenshots (Artefakte)
+godot/screenshots/
+
+# Laufergebnisse: nur die beiden mitgelieferten Dateien versionieren
+godot/results/*
+!godot/results/linktest_points.json
+!godot/results/linktest_report.html
+
+# Ad-hoc-Ausgaben im Wurzelverzeichnis
+/ergebnis.json
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Claude Code (lokale Einstellungen)
+.claude/settings.local.json
