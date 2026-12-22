@@ -1,0 +1,516 @@
+{
+  "points": {
+    "gen3": {
+      "bytes": 67108800.0,
+      "detected_link": {
+        "gpu_dpm_gts": 8.0,
+        "speed_gts": 8.0,
+        "width": 16.0
+      },
+      "exp_staging_dma_ms": 4.25981596961264,
+      "godot": {
+        "A-naiv": {
+          "bw_wall_gbs": 3.02718202795244,
+          "cpu_copy_gbs": 3.0992841638572,
+          "cpu_set_ms_median": 21.653,
+          "fps_mean": 45.108570380523,
+          "frametime_ms_mean": 22.1687362637363
+        },
+        "A-optimiert": {
+          "bw_wall_gbs": 12.8671650801022,
+          "cpu_copy_gbs": 21.592277992278,
+          "cpu_set_ms_median": 3.108,
+          "fps_mean": 191.735883820038,
+          "frametime_ms_mean": 5.2155078125
+        }
+      },
+      "gpu_dpm_gts": 8.0,
+      "instance_count": 838860.0,
+      "label": "gen3",
+      "measured_speed_gts": 8.0,
+      "measured_width": 16.0,
+      "pciebench": {
+        "h2d_gbs": 14.395,
+        "h2d_link_gts": 8.0,
+        "h2d_ok": true,
+        "rebar_ok": true,
+        "rebar_read_gbs": 0.034,
+        "rebar_write_gbs": 11.344
+      },
+      "stage_mib": 64.0,
+      "staging_block_kb": 4096.0,
+      "staging_bytes": 671088640.0,
+      "staging_max_mib": 640.0,
+      "theo_link_gbs": 15.75392,
+      "timestamp": "2026-12-21T18:38:47",
+      "verdict": {
+        "code": "pcie",
+        "ratio": 0.893863499833428,
+        "verdict": "PCIe-begrenzt"
+      },
+      "verdict_at_measure": {
+        "code": "pcie",
+        "ratio": 0.893863499833428,
+        "verdict": "PCIe-begrenzt"
+      }
+    },
+    "gen4": {
+      "detected_link": {
+        "gpu_dpm_gts": 16.0,
+        "speed_gts": 16.0,
+        "width": 16.0
+      },
+      "gpu_dpm_gts": 16.0,
+      "label": "gen4",
+      "measured_speed_gts": 16.0,
+      "measured_width": 16.0,
+      "pciebench": {
+        "h2d_gbs": 28.743,
+        "h2d_link_gts": 16.0,
+        "h2d_ok": true,
+        "rebar_ok": true,
+        "rebar_read_gbs": 0.037,
+        "rebar_write_gbs": 22.382
+      },
+      "renderer": "Vulkan 1.4.363 — AMD Radeon RX 9070 XT (RADV GFX1201)",
+      "stages": [
+        {
+          "bytes": 67108800.0,
+          "exp_staging_dma_ms": 2.12990798480632,
+          "godot": {
+            "A-naiv": {
+              "bw_wall_gbs": 2.88303393712118,
+              "cpu_copy_gbs": 3.02946912242687,
+              "cpu_set_ms_median": 22.152,
+              "fps_mean": 42.9605943947914,
+              "frametime_ms_mean": 23.2771453488372,
+              "render_cpu_ms_mean": 0.10468604692886,
+              "render_gpu_ms_mean": 1.19988953651384
+            },
+            "A-optimiert": {
+              "bw_wall_gbs": 16.4254687005956,
+              "cpu_copy_gbs": 19.5652478134111,
+              "cpu_set_ms_median": 3.43,
+              "fps_mean": 244.758790212246,
+              "frametime_ms_mean": 4.08565510204082,
+              "render_cpu_ms_mean": 0.0771020411304673,
+              "render_gpu_ms_mean": 0.469287754412817
+            }
+          },
+          "instance_count": 838860.0,
+          "mib": 64.0,
+          "verdict": {
+            "code": "cpu",
+            "ratio": 0.571459788490958,
+            "verdict": "CPU-Kopie-begrenzt"
+          },
+          "verdict_at_measure": {
+            "code": "cpu",
+            "ratio": 0.571459788490956,
+            "verdict": "CPU-Kopie-begrenzt"
+          }
+        },
+        {
+          "bytes": 134217680.0,
+          "exp_staging_dma_ms": 4.25981850866324,
+          "godot": {
+            "A-naiv": {
+              "bw_wall_gbs": 2.88886677248761,
+              "cpu_copy_gbs": 2.99847370537509,
+              "cpu_set_ms_median": 44.762,
+              "fps_mean": 21.5237424196843,
+              "frametime_ms_mean": 46.4603218390805,
+              "render_cpu_ms_mean": 0.126816092893995,
+              "render_gpu_ms_mean": 2.3022528818284
+            },
+            "A-optimiert": {
+              "bw_wall_gbs": 17.0778548989267,
+              "cpu_copy_gbs": 19.3844136337377,
+              "cpu_set_ms_median": 6.924,
+              "fps_mean": 127.239979851587,
+              "frametime_ms_mean": 7.85916502946955,
+              "render_cpu_ms_mean": 0.123489195067428,
+              "render_gpu_ms_mean": 0.826721020086809
+            }
+          },
+          "instance_count": 1677721.0,
+          "mib": 128.0,
+          "verdict": {
+            "code": "cpu",
+            "ratio": 0.594157008625638,
+            "verdict": "CPU-Kopie-begrenzt"
+          },
+          "verdict_at_measure": {
+            "code": "cpu",
+            "ratio": 0.594157008625638,
+            "verdict": "CPU-Kopie-begrenzt"
+          }
+        },
+        {
+          "bytes": 268435440.0,
+          "exp_staging_dma_ms": 8.51963955637708,
+          "godot": {
+            "A-naiv": {
+              "bw_wall_gbs": 2.89324894661537,
+              "cpu_copy_gbs": 2.91783995304246,
+              "cpu_set_ms_median": 91.998,
+              "fps_mean": 10.7781928742917,
+              "frametime_ms_mean": 92.7799318181818,
+              "render_cpu_ms_mean": 0.127613637596369,
+              "render_gpu_ms_mean": 3.62811361659657
+            },
+            "A-optimiert": {
+              "bw_wall_gbs": 17.9184997424583,
+              "cpu_copy_gbs": 19.3844194107452,
+              "cpu_set_ms_median": 13.848,
+              "fps_mean": 66.7516172322787,
+              "frametime_ms_mean": 14.9809104477612,
+              "render_cpu_ms_mean": 0.122667910864771,
+              "render_gpu_ms_mean": 1.7976865661678
+            }
+          },
+          "instance_count": 3355443.0,
+          "mib": 256.0,
+          "verdict": {
+            "code": "cpu",
+            "ratio": 0.623403950264701,
+            "verdict": "CPU-Kopie-begrenzt"
+          },
+          "verdict_at_measure": {
+            "code": "cpu",
+            "ratio": 0.623403950264702,
+            "verdict": "CPU-Kopie-begrenzt"
+          }
+        },
+        {
+          "bytes": 536870880.0,
+          "exp_staging_dma_ms": 17.0392791127542,
+          "godot": {
+            "A-naiv": {
+              "bw_wall_gbs": 2.7111724137931,
+              "cpu_copy_gbs": 2.72593859323987,
+              "cpu_set_ms_median": 196.949,
+              "fps_mean": 5.04995244628113,
+              "frametime_ms_mean": 198.021666666667,
+              "render_cpu_ms_mean": 0.128000000048251,
+              "render_gpu_ms_mean": 4.99214283625285
+            },
+            "A-optimiert": {
+              "bw_wall_gbs": 12.9215289922858,
+              "cpu_copy_gbs": 13.3327757220553,
+              "cpu_set_ms_median": 40.267,
+              "fps_mean": 24.0682247327062,
+              "frametime_ms_mean": 41.5485567010309,
+              "render_cpu_ms_mean": 0.126041237303277,
+              "render_gpu_ms_mean": 4.35770103120312
+            }
+          },
+          "instance_count": 6710886.0,
+          "mib": 512.0,
+          "verdict": {
+            "code": "staging",
+            "ratio": 0.449553943300484,
+            "verdict": "Staging-begrenzt (voll serialisiert)",
+            "wall_seriell": 11.5769009422237
+          },
+          "verdict_at_measure": {
+            "code": "cpu",
+            "ratio": 0.449553943300482,
+            "verdict": "CPU-Kopie-begrenzt"
+          }
+        }
+      ],
+      "staging_block_kb": 4096.0,
+      "staging_bytes": 671088640.0,
+      "staging_max_mib": 640.0,
+      "theo_link_gbs": 31.50784,
+      "timestamp": "2026-12-21T19:10:03"
+    },
+    "gen4-staging-default": {
+      "detected_link": {
+        "gpu_dpm_gts": 16.0,
+        "gpu_dpm_ok": true,
+        "link_ok": true,
+        "speed_gts": 16.0,
+        "width": 16.0
+      },
+      "gpu_dpm_available": true,
+      "gpu_dpm_gts": 16.0,
+      "gpu_type": "dedizierte GPU",
+      "is_discrete": true,
+      "label": "gen4-staging-default",
+      "link_available": true,
+      "measured_speed_gts": 16.0,
+      "measured_width": 16.0,
+      "pciebench": {
+        "h2d_gbs": 28.738,
+        "h2d_link_gts": 16.0,
+        "h2d_ok": true,
+        "rebar_ok": true,
+        "rebar_read_gbs": 0.037,
+        "rebar_write_gbs": 22.334
+      },
+      "renderer": "Vulkan 1.4.363 — AMD Radeon RX 9070 XT (RADV GFX1201)",
+      "stages": [
+        {
+          "bytes": 67108800.0,
+          "exp_staging_dma_ms": 2.12990798480632,
+          "godot": {
+            "A-naiv": {
+              "bw_wall_gbs": 2.93019064138621,
+              "cpu_copy_gbs": 3.06181220914317,
+              "cpu_set_ms_median": 21.918,
+              "fps_mean": 43.6632847165529,
+              "frametime_ms_mean": 22.9025371428571,
+              "render_cpu_ms_mean": 0.109748571578945,
+              "render_gpu_ms_mean": 1.1177142895971
+            },
+            "A-optimiert": {
+              "bw_wall_gbs": 16.4813859484886,
+              "cpu_copy_gbs": 19.9669146087474,
+              "cpu_set_ms_median": 3.361,
+              "fps_mean": 245.592022931249,
+              "frametime_ms_mean": 4.07179348931841,
+              "render_cpu_ms_mean": 0.0802990848526343,
+              "render_gpu_ms_mean": 0.469348930997257
+            }
+          },
+          "instance_count": 838860.0,
+          "mib": 64.0,
+          "verdict": {
+            "code": "cpu",
+            "ratio": 0.573504974197529,
+            "verdict": "CPU-Kopie-begrenzt"
+          },
+          "verdict_at_measure": {
+            "code": "cpu",
+            "ratio": 0.573504974197531,
+            "verdict": "CPU-Kopie-begrenzt"
+          }
+        },
+        {
+          "bytes": 134217680.0,
+          "exp_staging_dma_ms": 4.25981850866324,
+          "godot": {
+            "A-naiv": {
+              "bw_wall_gbs": 2.75470886439669,
+              "cpu_copy_gbs": 3.23392718598656,
+              "cpu_set_ms_median": 41.503,
+              "fps_mean": 20.5241877552696,
+              "frametime_ms_mean": 48.723,
+              "render_cpu_ms_mean": 8199.34707384224,
+              "render_gpu_ms_mean": 8201.5413744823
+            },
+            "A-optimiert": {
+              "bw_wall_gbs": 12.0561720857235,
+              "cpu_copy_gbs": 25.3911615588347,
+              "cpu_set_ms_median": 5.286,
+              "fps_mean": 89.8255139391731,
+              "frametime_ms_mean": 11.1326944444444,
+              "render_cpu_ms_mean": 2642.3395723131,
+              "render_gpu_ms_mean": 2643.55555182563
+            }
+          },
+          "instance_count": 1677721.0,
+          "mib": 128.0,
+          "verdict": {
+            "code": "staging",
+            "ratio": 0.41952022011704,
+            "verdict": "Staging-begrenzt (voll serialisiert)",
+            "wall_seriell": 11.7813406847268
+          },
+          "verdict_at_measure": {
+            "code": "render",
+            "ratio": 0.419520220117039,
+            "verdict": "Render-begrenzt"
+          }
+        },
+        {
+          "bytes": 268435440.0,
+          "exp_staging_dma_ms": 8.51963955637708,
+          "godot": {
+            "A-naiv": {
+              "bw_wall_gbs": 2.82998336980306,
+              "cpu_copy_gbs": 3.06664199054082,
+              "cpu_set_ms_median": 87.534,
+              "fps_mean": 10.5425102207185,
+              "frametime_ms_mean": 94.8540697674418,
+              "render_cpu_ms_mean": 9199.89350926599,
+              "render_gpu_ms_mean": 9203.37448900799
+            },
+            "A-optimiert": {
+              "bw_wall_gbs": 12.4968232990566,
+              "cpu_copy_gbs": 17.3902202643172,
+              "cpu_set_ms_median": 15.436,
+              "fps_mean": 46.5542973724207,
+              "frametime_ms_mean": 21.4802941176471,
+              "render_cpu_ms_mean": 3675.33730116247,
+              "render_gpu_ms_mean": 3677.58837955903
+            }
+          },
+          "instance_count": 3355443.0,
+          "mib": 256.0,
+          "verdict": {
+            "code": "staging",
+            "ratio": 0.434853618868975,
+            "verdict": "Staging-begrenzt (voll serialisiert)",
+            "wall_seriell": 11.7813406847268
+          },
+          "verdict_at_measure": {
+            "code": "render",
+            "ratio": 0.434853618868975,
+            "verdict": "Render-begrenzt"
+          }
+        },
+        {
+          "bytes": 536870880.0,
+          "exp_staging_dma_ms": 17.0392791127542,
+          "godot": {
+            "A-naiv": {
+              "bw_wall_gbs": 2.87150122956748,
+              "cpu_copy_gbs": 2.98425734153785,
+              "cpu_set_ms_median": 179.901,
+              "fps_mean": 5.3485881550653,
+              "frametime_ms_mean": 186.965227272727,
+              "render_cpu_ms_mean": 2296.44084843858,
+              "render_gpu_ms_mean": 2301.85540691289
+            },
+            "A-optimiert": {
+              "bw_wall_gbs": 12.8112938312923,
+              "cpu_copy_gbs": 15.0047758524315,
+              "cpu_set_ms_median": 35.78,
+              "fps_mean": 23.8628957325685,
+              "frametime_ms_mean": 41.9060625,
+              "render_cpu_ms_mean": 3859.27359135946,
+              "render_gpu_ms_mean": 3863.71936416626
+            }
+          },
+          "instance_count": 6710886.0,
+          "mib": 512.0,
+          "verdict": {
+            "code": "staging",
+            "ratio": 0.445796291714535,
+            "verdict": "Staging-begrenzt (voll serialisiert)",
+            "wall_seriell": 11.7813406847268
+          },
+          "verdict_at_measure": {
+            "code": "render",
+            "ratio": 0.445796291714535,
+            "verdict": "Render-begrenzt"
+          }
+        }
+      ],
+      "staging_block_kb": 256.0,
+      "staging_bytes": 134217728.0,
+      "staging_max_mib": 128.0,
+      "theo_link_gbs": 31.50784,
+      "timestamp": "2026-12-21T19:46:39"
+    },
+    "gen4-staging1536": {
+      "detected_link": {
+        "gpu_dpm_gts": 16.0,
+        "gpu_dpm_ok": true,
+        "link_ok": true,
+        "speed_gts": 16.0,
+        "width": 16.0
+      },
+      "gpu_dpm_available": true,
+      "gpu_dpm_gts": 16.0,
+      "gpu_type": "dedizierte GPU",
+      "is_discrete": true,
+      "label": "gen4-staging1536",
+      "link_available": true,
+      "measured_speed_gts": 16.0,
+      "measured_width": 16.0,
+      "pciebench": {
+        "h2d_gbs": 28.75,
+        "h2d_link_gts": 16.0,
+        "h2d_ok": true,
+        "rebar_ok": true,
+        "rebar_read_gbs": 0.037,
+        "rebar_write_gbs": 22.362
+      },
+      "renderer": "Vulkan 1.4.363 — AMD Radeon RX 9070 XT (RADV GFX1201)",
+      "stages": [
+        {
+          "bytes": 268435440.0,
+          "exp_staging_dma_ms": 8.51963955637708,
+          "godot": {
+            "A-naiv": {
+              "bw_wall_gbs": 2.97832794315148,
+              "cpu_copy_gbs": 3.03714971035481,
+              "cpu_set_ms_median": 88.384,
+              "fps_mean": 11.0951368535819,
+              "frametime_ms_mean": 90.1295777777778,
+              "render_cpu_ms_mean": 0.130911110010412,
+              "render_gpu_ms_mean": 4.09864444202847
+            },
+            "A-optimiert": {
+              "bw_wall_gbs": 17.9311166460912,
+              "cpu_copy_gbs": 19.3858193110421,
+              "cpu_set_ms_median": 13.847,
+              "fps_mean": 66.7986188637805,
+              "frametime_ms_mean": 14.9703694029851,
+              "render_cpu_ms_mean": 0.123526120252574,
+              "render_gpu_ms_mean": 1.77344776400879
+            }
+          },
+          "instance_count": 3355443.0,
+          "mib": 256.0,
+          "verdict": {
+            "code": "cpu",
+            "ratio": 0.623691013777085,
+            "verdict": "CPU-Kopie-begrenzt"
+          },
+          "verdict_at_measure": {
+            "code": "cpu",
+            "ratio": 0.623691013777085,
+            "verdict": "CPU-Kopie-begrenzt"
+          }
+        },
+        {
+          "bytes": 536870880.0,
+          "exp_staging_dma_ms": 17.0392791127542,
+          "godot": {
+            "A-naiv": {
+              "bw_wall_gbs": 3.05102227774514,
+              "cpu_copy_gbs": 3.11560020195338,
+              "cpu_set_ms_median": 172.317,
+              "fps_mean": 5.6829721845691,
+              "frametime_ms_mean": 175.964260869565,
+              "render_cpu_ms_mean": 0.126826087741748,
+              "render_gpu_ms_mean": 6.18956518173218
+            },
+            "A-optimiert": {
+              "bw_wall_gbs": 18.5445783568459,
+              "cpu_copy_gbs": 19.3788218307826,
+              "cpu_set_ms_median": 27.704,
+              "fps_mean": 34.5419709797743,
+              "frametime_ms_mean": 28.9502877697842,
+              "render_cpu_ms_mean": 0.125589928717064,
+              "render_gpu_ms_mean": 3.25391367699603
+            }
+          },
+          "instance_count": 6710886.0,
+          "mib": 512.0,
+          "verdict": {
+            "code": "cpu",
+            "ratio": 0.645028812412031,
+            "verdict": "CPU-Kopie-begrenzt"
+          },
+          "verdict_at_measure": {
+            "code": "cpu",
+            "ratio": 0.645028812412031,
+            "verdict": "CPU-Kopie-begrenzt"
+          }
+        }
+      ],
+      "staging_block_kb": 4096.0,
+      "staging_bytes": 1610612736.0,
+      "staging_max_mib": 1536.0,
+      "theo_link_gbs": 31.50784,
+      "timestamp": "2026-12-21T19:33:22"
+    }
+  },
+  "tool": "pciebench-godot link-points"
+}

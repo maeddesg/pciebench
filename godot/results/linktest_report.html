@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pciebench-godot — Link-Messpunkte</title>
+<style>
+:root{color-scheme:dark light}
+body{font:15px/1.5 system-ui,sans-serif;max-width:1000px;margin:2rem auto;padding:0 1rem;background:#0f1216;color:#e6e9ee}
+h1{font-size:1.5rem;margin:0 0 .2rem}
+h2{font-size:1.1rem;margin:1.8rem 0 .5rem;border-bottom:1px solid #2a3340;padding-bottom:.25rem}
+h3{font-size:1rem;margin:1.1rem 0 .1rem}
+.sub{color:#9aa6b2;margin:.2rem 0 1rem}
+code{background:#1b222b;padding:.05rem .3rem;border-radius:4px}
+.threshold{background:#13202b;border-left:3px solid #4aa3df;padding:.6rem .9rem;border-radius:6px;font-weight:600}
+.note{color:#9aa6b2}
+.banner{background:#3a1212;border-left:3px solid #f06a6a;color:#f3c0c0;padding:.6rem .9rem;border-radius:6px;font-weight:600}
+.warn{background:#2a2410;border-left:3px solid #f0b86a;color:#f0d6a6;padding:.3rem .6rem;border-radius:5px;font-size:.86rem;margin:.1rem 0 .5rem}
+.point{margin:.3rem 0 1.2rem}
+.point.godefault{border:1px solid #d8a34a;border-radius:8px;padding:.2rem .8rem .6rem;background:#1a1712}
+.tag-default{display:inline-block;background:#3a2a12;color:#f0b86a;border-radius:6px;padding:.05rem .5rem;font-size:.72rem;margin-left:.5rem;vertical-align:middle}
+.implausible{color:#f06a6a;font-weight:700}
+.pmeta{color:#8b97a4;font-size:.84rem;margin:.1rem 0 .4rem}
+table.grid{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.grid th,.grid td{padding:.35rem .55rem;text-align:right}
+.grid thead th{background:#1b222b;color:#c7d0da;font-weight:600;border-bottom:1px solid #2a3340}
+.grid tr.units th{background:#151b22;color:#7f8b98;font-weight:400;font-size:.8rem;border-bottom:1px solid #2a3340}
+.grid td.link,.grid th:first-child{text-align:left}
+.grid td.strong{font-weight:700;color:#fff}
+.grid tbody tr:nth-child(odd){background:#121820}
+.gen{color:#7f8b98;font-size:.78rem;margin-left:.4rem}
+.badge{display:inline-block;padding:.08rem .45rem;border-radius:10px;font-size:.78rem;font-weight:700}
+.badge.pcie{background:#3a2a12;color:#f0b86a}
+.badge.cpu{background:#122a3a;color:#6ab6f0}
+.badge.render{background:#2a1230;color:#c78af0}
+.badge.staging{background:#102a28;color:#5fd6c0}
+.badge.unklar{background:#2a2a2a;color:#aaa}
+.ratio{display:block;color:#7f8b98;font-size:.76rem}
+.grid.pred{border:1px dashed #5a6b55;border-radius:6px}
+.tag-pred{display:inline-block;background:#1f2a14;color:#9fcf6a;border:1px dashed #5a6b55;border-radius:6px;padding:.03rem .4rem;font-size:.74rem;margin-left:.4rem;vertical-align:middle}
+.legend{color:#c7d0da}
+.foot{color:#7f8b98;font-size:.82rem;margin-top:2rem}
+</style>
+</head><body>
+<h1>pciebench-godot — Link-Messpunkte</h1>
+<p class="sub">Erzeugt 2026-12-22T17:30:37 · 4 Messpunkt(e). <b>Entscheidend:</b> wall-GB/s &amp; FPS (durch Upload/Render begrenzt); <code>set_buffer</code> ist nur die CPU-Staging-Kopie.</p>
+<h2>Schwelle</h2><p class="threshold">Zwischen 8.0 GT/s ×16 (Gen3) und 16.0 GT/s ×16 (Gen4) wechselt der Engpass vom PCIe-Link zur CPU-Kopie. Ab 16.0 GT/s ×16 (Gen4) bringt mehr Link-Bandbreite in diesem Upload-Pfad keinen Gewinn (gemessen bei 64 MiB/Frame).</p><p class="note">Gilt bei ausreichendem Staging-Puffer (≥ 2× Upload pro Frame). Mit Godot-Standard-Staging bleiben Uploads &gt; 64 MiB/Frame seriell und damit von der Link-Rate abhängig.</p>
+<h2>Messungen</h2>
+<div class="point">
+<h3>gen3 — 8.0 GT/s ×16 (Gen3)</h3>
+<p class="pmeta">📅 2026-12-21T18:38:47 · 🖥 n/a · pcie-h2d <b>14.39</b> GB/s · rebar-wr 11.34 · theo 15.75 GB/s</p>
+<table class="grid"><thead><tr>
+<th>Stufe</th>
+<th>A-opt wall</th>
+<th>A-opt FPS</th>
+<th>A-naiv wall</th>
+<th>render-gpu</th>
+<th>erw. DMA</th>
+<th>set_buf opt/naiv</th>
+<th>wall seriell</th>
+<th>Verdikt</th>
+</tr><tr class="units">
+<th>MiB</th>
+<th>GB/s</th>
+<th>1/s</th>
+<th>GB/s</th>
+<th>ms</th>
+<th>ms</th>
+<th>ms</th>
+<th>GB/s</th>
+<th>(wall/h2d)</th>
+</tr></thead><tbody>
+<tr class="main">
+<td class="link">64</td>
+<td class="strong">12.87</td>
+<td class="strong">191.7</td>
+<td>3.03</td>
+<td>n/a</td>
+<td>4.3</td>
+<td>3.11 / 21.65</td>
+<td>—</td>
+<td><span class="badge pcie">PCIe-begrenzt</span><span class="ratio">89 %</span></td>
+</tr>
+</tbody></table></div>
+<div class="point">
+<h3>gen4 — 16.0 GT/s ×16 (Gen4)</h3>
+<p class="pmeta">📅 2026-12-21T19:10:03 · 🖥 Vulkan 1.4.363 — AMD Radeon RX 9070 XT (RADV GFX1201) · pcie-h2d <b>28.74</b> GB/s · rebar-wr 22.38 · theo 31.51 GB/s</p>
+<table class="grid"><thead><tr>
+<th>Stufe</th>
+<th>A-opt wall</th>
+<th>A-opt FPS</th>
+<th>A-naiv wall</th>
+<th>render-gpu</th>
+<th>erw. DMA</th>
+<th>set_buf opt/naiv</th>
+<th>wall seriell</th>
+<th>Verdikt</th>
+</tr><tr class="units">
+<th>MiB</th>
+<th>GB/s</th>
+<th>1/s</th>
+<th>GB/s</th>
+<th>ms</th>
+<th>ms</th>
+<th>ms</th>
+<th>GB/s</th>
+<th>(wall/h2d)</th>
+</tr></thead><tbody>
+<tr class="main">
+<td class="link">64</td>
+<td class="strong">16.43</td>
+<td class="strong">244.8</td>
+<td>2.88</td>
+<td>0.47</td>
+<td>2.1</td>
+<td>3.43 / 22.15</td>
+<td>—</td>
+<td><span class="badge cpu">CPU-Kopie-begrenzt</span><span class="ratio">57 %</span></td>
+</tr>
+<tr class="main">
+<td class="link">128</td>
+<td class="strong">17.08</td>
+<td class="strong">127.2</td>
+<td>2.89</td>
+<td>0.83</td>
+<td>4.3</td>
+<td>6.92 / 44.76</td>
+<td>—</td>
+<td><span class="badge cpu">CPU-Kopie-begrenzt</span><span class="ratio">59 %</span></td>
+</tr>
+<tr class="main">
+<td class="link">256</td>
+<td class="strong">17.92</td>
+<td class="strong">66.8</td>
+<td>2.89</td>
+<td>1.80</td>
+<td>8.5</td>
+<td>13.85 / 92.00</td>
+<td>—</td>
+<td><span class="badge cpu">CPU-Kopie-begrenzt</span><span class="ratio">62 %</span></td>
+</tr>
+<tr class="main">
+<td class="link">512</td>
+<td class="strong">12.92</td>
+<td class="strong">24.1</td>
+<td>2.71</td>
+<td>4.36</td>
+<td>17.0</td>
+<td>40.27 / 196.95</td>
+<td>11.58</td>
+<td><span class="badge staging">Staging-begrenzt (voll serialisiert)</span><span class="ratio">45 %</span></td>
+</tr>
+</tbody></table></div>
+<div class="point godefault">
+<h3>gen4-staging-default — 16.0 GT/s ×16 (Gen4) <span class="tag-default">Godot-Standard (unverändertes Projekt)</span></h3>
+<p class="note">Mit Godots Standard-Staging (128 MiB) sind Uploads &gt; 64 MiB/Frame seriell und PCIe-abhängig; ab Staging &ge; 2× Upload ist die CPU-Kopie das Limit.</p>
+<p class="pmeta">📅 2026-12-21T19:46:39 · 🖥 Vulkan 1.4.363 — AMD Radeon RX 9070 XT (RADV GFX1201) · pcie-h2d <b>28.74</b> GB/s · rebar-wr 22.33 · theo 31.51 GB/s</p>
+<table class="grid"><thead><tr>
+<th>Stufe</th>
+<th>A-opt wall</th>
+<th>A-opt FPS</th>
+<th>A-naiv wall</th>
+<th>render-gpu</th>
+<th>erw. DMA</th>
+<th>set_buf opt/naiv</th>
+<th>wall seriell</th>
+<th>Verdikt</th>
+</tr><tr class="units">
+<th>MiB</th>
+<th>GB/s</th>
+<th>1/s</th>
+<th>GB/s</th>
+<th>ms</th>
+<th>ms</th>
+<th>ms</th>
+<th>GB/s</th>
+<th>(wall/h2d)</th>
+</tr></thead><tbody>
+<tr class="main">
+<td class="link">64</td>
+<td class="strong">16.48</td>
+<td class="strong">245.6</td>
+<td>2.93</td>
+<td>0.47</td>
+<td>2.1</td>
+<td>3.36 / 21.92</td>
+<td>—</td>
+<td><span class="badge cpu">CPU-Kopie-begrenzt</span><span class="ratio">57 %</span></td>
+</tr>
+<tr class="main">
+<td class="link">128</td>
+<td class="strong">12.06</td>
+<td class="strong">89.8</td>
+<td>2.75</td>
+<td><span class="implausible">unplausibel</span> (2644)</td>
+<td>4.3</td>
+<td>5.29 / 41.50</td>
+<td>11.78</td>
+<td><span class="badge staging">Staging-begrenzt (voll serialisiert)</span><span class="ratio">42 %</span></td>
+</tr>
+<tr class="main">
+<td class="link">256</td>
+<td class="strong">12.50</td>
+<td class="strong">46.6</td>
+<td>2.83</td>
+<td><span class="implausible">unplausibel</span> (3678)</td>
+<td>8.5</td>
+<td>15.44 / 87.53</td>
+<td>11.78</td>
+<td><span class="badge staging">Staging-begrenzt (voll serialisiert)</span><span class="ratio">43 %</span></td>
+</tr>
+<tr class="main">
+<td class="link">512</td>
+<td class="strong">12.81</td>
+<td class="strong">23.9</td>
+<td>2.87</td>
+<td><span class="implausible">unplausibel</span> (3864)</td>
+<td>17.0</td>
+<td>35.78 / 179.90</td>
+<td>11.78</td>
+<td><span class="badge staging">Staging-begrenzt (voll serialisiert)</span><span class="ratio">45 %</span></td>
+</tr>
+</tbody></table></div>
+<div class="point">
+<h3>gen4-staging1536 — 16.0 GT/s ×16 (Gen4)</h3>
+<p class="pmeta">📅 2026-12-21T19:33:22 · 🖥 Vulkan 1.4.363 — AMD Radeon RX 9070 XT (RADV GFX1201) · pcie-h2d <b>28.75</b> GB/s · rebar-wr 22.36 · theo 31.51 GB/s</p>
+<table class="grid"><thead><tr>
+<th>Stufe</th>
+<th>A-opt wall</th>
+<th>A-opt FPS</th>
+<th>A-naiv wall</th>
+<th>render-gpu</th>
+<th>erw. DMA</th>
+<th>set_buf opt/naiv</th>
+<th>wall seriell</th>
+<th>Verdikt</th>
+</tr><tr class="units">
+<th>MiB</th>
+<th>GB/s</th>
+<th>1/s</th>
+<th>GB/s</th>
+<th>ms</th>
+<th>ms</th>
+<th>ms</th>
+<th>GB/s</th>
+<th>(wall/h2d)</th>
+</tr></thead><tbody>
+<tr class="main">
+<td class="link">256</td>
+<td class="strong">17.93</td>
+<td class="strong">66.8</td>
+<td>2.98</td>
+<td>1.77</td>
+<td>8.5</td>
+<td>13.85 / 88.38</td>
+<td>—</td>
+<td><span class="badge cpu">CPU-Kopie-begrenzt</span><span class="ratio">62 %</span></td>
+</tr>
+<tr class="main">
+<td class="link">512</td>
+<td class="strong">18.54</td>
+<td class="strong">34.5</td>
+<td>3.05</td>
+<td>3.25</td>
+<td>17.0</td>
+<td>27.70 / 172.32</td>
+<td>—</td>
+<td><span class="badge cpu">CPU-Kopie-begrenzt</span><span class="ratio">65 %</span></td>
+</tr>
+</tbody></table></div>
+<h2>Prognose <span class="tag-pred">nicht gemessen</span></h2>
+<h3>a) Optimiertes Projekt (Staging ≥ 2× N)</h3>
+<p class="note">Datenbasis: Messpunkt „gen4-staging1536" bei 16.0 GT/s ×16 (Gen4), Stufen 256, 512 MiB, Staging-Puffer 1536 MiB. Erwartete wall je Stufe aus dem dort gemessenen (link-unabhängigen) Limit. Keine Messung — nur Erwartung.</p>
+<table class="grid pred"><thead><tr><th>Stufe (→ Gen5)</th><th>theo</th><th>erwartete wall</th><th>Erwartung</th></tr>
+<tr class="units"><th>MiB</th><th>GB/s</th><th>GB/s</th><th></th></tr></thead><tbody>
+<tr class="main"><td class="link">256</td><td>63.02</td><td class="strong">≈ 17.93</td><td><span class="badge cpu">CPU-Kopie-begrenzt</span><span class="tag-pred">Prognose</span></td></tr>
+<tr class="main"><td class="link">512</td><td>63.02</td><td class="strong">≈ 18.54</td><td><span class="badge cpu">CPU-Kopie-begrenzt</span><span class="tag-pred">Prognose</span></td></tr>
+</tbody></table>
+<h3>b) Godot-Standard (128 MiB Staging)</h3>
+<p class="note">Datenbasis: Messpunkt „gen4-staging-default" (Staging 128 MiB) bei 16.0 GT/s ×16 (Gen4). CPU-Kopie-Rate 19.4 GB/s (Median nicht-stauender Stufen aller Punkte); h2d Gen3 14.39 (gemessen), Gen5 ≈ 57.5 (theo 63.0 × Effizienz 91 %). Seriell-Modell 1/(1/CPU-Kopie + 1/h2d); Δ gegenüber gemessener Gen4-wall. Keine Messung — nur Erwartung.</p>
+<table class="grid pred"><thead><tr><th>Stufe</th><th>gemessen Gen4</th><th>→ Gen3</th><th>→ Gen5</th></tr>
+<tr class="units"><th>MiB</th><th>GB/s</th><th>GB/s (Δ)</th><th>GB/s (Δ)</th></tr></thead><tbody>
+<tr class="main"><td class="link">128</td><td>12.06</td><td class="strong">≈ 8.26 <span class="ratio">−31 %</span></td><td class="strong">≈ 14.50 <span class="ratio">+20 %</span></td></tr>
+<tr class="main"><td class="link">256</td><td>12.50</td><td class="strong">≈ 8.26 <span class="ratio">−34 %</span></td><td class="strong">≈ 14.50 <span class="ratio">+16 %</span></td></tr>
+<tr class="main"><td class="link">512</td><td>12.81</td><td class="strong">≈ 8.26 <span class="ratio">−36 %</span></td><td class="strong">≈ 14.50 <span class="ratio">+13 %</span></td></tr>
+</tbody></table>
+<h2>Lesehilfe</h2>
+<ul class="legend">
+<li><b>wall-GB/s</b> = N × FPS (tatsächlich pro Frame hochgeladene Datenmenge).</li>
+<li><b>pcie-h2d</b> = pciebench Host→Device im gleichen Link-Zustand (DMA-Obergrenze), je Punkt einmal gemessen.</li>
+<li><b>Verdikt</b>: wall ≥ 80 % von pcie-h2d → PCIe-begrenzt; sonst Render-begrenzt (plausible GPU-Zeit dominiert) bzw. CPU-Kopie-begrenzt.</li>
+<li><b>Staging-begrenzt</b> (nur bei Staging-Puffer &lt; 2×N): <i>voll serialisiert</i>, wenn die gemessene wall dem Seriell-Modell <code>1/(1/CPU-Kopie + 1/h2d)</code> entspricht (±15 %); <i>teilweise serialisiert</i>, wenn stattdessen set_buffer &gt; 120 % des linearen Werts. <b>wall seriell</b> ist dieser Modellwert.</li>
+<li><b>render-gpu</b> = GPU-Zeit der Draw-Passes (ohne Upload-Transfer). Liegt der Messwert über der Frame-Zeit, ist er <span class="implausible">unplausibel</span> (Rohwert in Klammern) und geht <i>nicht</i> ins Verdikt ein — ein bekanntes Artefakt bei Staging-Stalls. <b>erw. DMA</b> = erwartete Staging→VRAM-DMA bei theoretischer Link-Bandbreite.</li>
+<li><b>set_buffer</b> bleibt konstant, solange der Staging-Buffer nicht staut (reine RAM-Kopie, link-unabhängig); staut er, steigt set_buffer über den linearen Wert.</li>
+</ul>
+<p class="foot">pciebench-godot · GPU-Upload-Benchmark (Godot 4). Prognosezeilen sind klar als solche markiert und beruhen nicht auf einer Messung.</p>
+</body></html>

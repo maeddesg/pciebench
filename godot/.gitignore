@@ -1,0 +1,6 @@
+# Godot 4 Editor-/Import-Cache
+.godot/
+# Laufergebnisse & Screenshots (Artefakte, nicht versionieren)
+/results/*.json
+!/results/linktest_points.json
+/screenshots/*.png
